@@ -1,0 +1,54 @@
+name: Bygg poddavsnitt
+
+on:
+  push:
+    paths:
+      - "inbox/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podd
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Hämta publicerade avsnitt (gh-pages)
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$REMOTE" gh-pages >/dev/null; then
+            git clone --depth 1 --branch gh-pages "$REMOTE" site
+          else
+            mkdir site && cd site && git init -b gh-pages && git remote add origin "$REMOTE"
+          fi
+
+      - name: Gör ljud och uppdatera flödet
+        run: |
+          set -o pipefail
+          python3 src/scripts/build_podcast.py src/inbox site 2>&1 | tee run.log
+
+      - name: Publicera
+        if: always()
+        run: |
+          cd site
+          git config user.name "morgonrapport-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          { echo "Senaste körning: $(date -u +%FT%TZ) (${{ job.status }})"; echo "Commit: ${GITHUB_SHA}"; echo; cat ../run.log 2>/dev/null; } > last-run.txt
+          touch .nojekyll
+          git add -A
+          git commit -q -m "Uppdatera podd ($(date -u +%F))" || exit 0
+          for i in 1 2 3; do git push origin gh-pages && break; sleep 5; git pull --rebase origin gh-pages; done

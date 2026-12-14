@@ -1,0 +1,13 @@
+# Morgonrapport som privat podd
+
+Varje morgon lägger den schemalagda morgonrapporten texten i `inbox/ÅÅÅÅ-MM-DD.md`.
+En GitHub Action (`.github/workflows/podd.yml`) gör om texten till MP3 med Azure Speech
+(röst `sv-SE-SofieNeural`, gratisnivån F0), lägger ljudet och `feed.xml` på grenen
+`gh-pages` och tar bort avsnitt äldre än 7 dagar.
+
+Flöde: https://pettermiller.github.io/morgonrapport/feed.xml
+
+Hemligheter i repot (Settings > Secrets and variables > Actions):
+`AZURE_SPEECH_KEY` och `AZURE_SPEECH_REGION` (`swedencentral`).
+
+Senaste körningens logg: `last-run.txt` på grenen `gh-pages`.
