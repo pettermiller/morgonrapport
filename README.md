@@ -11,3 +11,7 @@ Hemligheter i repot (Settings > Secrets and variables > Actions):
 `AZURE_SPEECH_KEY` och `AZURE_SPEECH_REGION` (`swedencentral`).
 
 Senaste körningens logg: `last-run.txt` på grenen `gh-pages`.
+
+## Uttal
+
+Engelska namn och ord (Fortinet, Cisco, ransomware ...) uttalas via lexikonet `scripts/uttal.tsv`. Lägg till en rad `ord<TAB>svensk ljudstavning` när rösten säger något fel.

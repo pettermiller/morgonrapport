@@ -1,0 +1,56 @@
+# Uttalslexikon för podden. En rad per ord: <ord som det skrivs><TAB><hur det ska låta på svenska>.
+# Ord med bara gemener matchar oavsett versaler, ord med versaler (CISA, SANS) bara exakt.
+# Svenska ändelser fungerar också, t.ex. "Fortinets", "Ciscos", "patchar".
+# Längre uttryck går automatiskt före kortare. Lexikonet påverkar bara ljudet, inte texten i flödet.
+FortiGate	Fårtigejt
+FortiOS	Fårti o ess
+FortiManager	Fårti männätjer
+FortiAnalyzer	Fårti änalajser
+FortiSwitch	Fårti svitch
+FortiWeb	Fårti webb
+FortiClient	Fårti klajent
+FortiGuard	Fårti gard
+FortiAP	Fårti a pe
+FortiSIEM	Fårti sim
+Fortinet	Fårtinett
+Cisco	Sisko
+CISA	Sisa
+Palo Alto Networks	Palo Alto nättwörks
+Juniper	Djuniper
+Citrix	Sittrix
+VMware	ve em wär
+Microsoft	Majkrosoft
+Windows	Winndous
+Google	Gugel
+Apple	Äppel
+Nvidia	Envidia
+OpenAI	Åpen a i
+ChatGPT	Tjätt ge pe te
+iPhone	ajfån
+BleepingComputer	Bliping kompjuter
+Bleeping Computer	Bliping kompjuter
+Ars Technica	Ars Teknika
+The Register	De redjister
+The Verge	De vördj
+The Record	De räckord
+The Hacker News	De häcker njus
+SecurityWeek	Sekjuriti vik
+Krebs on Security	Krebs ån sekjuriti
+Packet Pushers	Päkket pusjers
+Network World	Nättwörk wörld
+Internet Storm Center	Internet storm senter
+SANS	Sänns
+Heise	Hajse
+SweClockers	Svekläckers
+Computer Sweden	Kompjuter Swiden
+Reuters	Rojters
+ransomware	rensomvär
+zero-day	siro dej
+zero day	siro dej
+exploit	explojt
+firewall	fajervåll
+Patch Tuesday	pätch tjusdej
+patch	pätch
+backdoor	bäckdår
+malware	malvär
+phishing	fisching
