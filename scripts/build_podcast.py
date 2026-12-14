@@ -61,8 +61,52 @@ def chunks(paras):
         yield cur
 
 
+# Svenska böjningsändelser som får följa ett lexikonord ("Ciscos", "patchar", "exploiten").
+SUFFIX = r"(?:s|en|ens|et|ets|er|erna|ar|arna|ad|ade|ades|at|n)?(?!\w)"
+
+
+def load_lexicon(path=Path(__file__).with_name("uttal.tsv")):
+    """Läser uttalslexikonet. Ord skrivna med gemener matchar oavsett versaler,
+    ord med versaler (CISA, SANS) bara exakt som de är skrivna."""
+    lex = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip() or line.lstrip().startswith("#") or "\t" not in line:
+                continue
+            word, alias = (x.strip() for x in line.split("\t", 1))
+            if word and alias:
+                lex[word] = alias
+    if not lex:
+        return None, {}
+    alts = []
+    for w in sorted(lex, key=len, reverse=True):
+        e = re.escape(w)
+        alts.append(f"(?i:{e})" if w == w.lower() else e)
+    pattern = re.compile(r"(?<![\w-])(" + "|".join(alts) + ")" + "(?=" + SUFFIX + ")")
+    return pattern, lex
+
+
+LEX_RE, LEXICON = load_lexicon()
+LEXICON_LOWER = {k.lower(): v for k, v in LEXICON.items() if k == k.lower()}
+
+
+def to_ssml(text):
+    """Escapar texten och lägger <sub alias> runt engelska ord så att den svenska rösten uttalar dem rätt."""
+    if not LEX_RE:
+        return escape(text)
+    out, pos = [], 0
+    for m in LEX_RE.finditer(text):
+        word = m.group(1)
+        alias = LEXICON.get(word) or LEXICON_LOWER.get(word.lower())
+        out.append(escape(text[pos:m.start()]))
+        out.append(f'<sub alias="{escape(alias, {chr(34): "&quot;"})}">{escape(word)}</sub>')
+        pos = m.end()
+    out.append(escape(text[pos:]))
+    return "".join(out)
+
+
 def synth(paras, key, region):
-    body = '<break time="700ms"/>'.join(escape(p) for p in paras)
+    body = '<break time="700ms"/>'.join(to_ssml(p) for p in paras)
     ssml = (
         '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="sv-SE">'
         f'<voice name="{VOICE}">{body}</voice></speak>'
