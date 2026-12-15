@@ -12,6 +12,8 @@ Hemligheter i repot (Settings > Secrets and variables > Actions):
 
 Senaste körningens logg: `last-run.txt` på grenen `gh-pages`.
 
+Rapporttexterna sparas också på `gh-pages` (`rapporter/ÅÅÅÅ-MM-DD.md` och `senaste.md`). Nästa morgons rapport läser `senaste.md` så att den inte upprepar samma nyheter.
+
 ## Uttal
 
 Engelska namn och ord (Fortinet, Cisco, ransomware ...) uttalas via lexikonet `scripts/uttal.tsv`. Lägg till en rad `ord<TAB>svensk ljudstavning` när rösten säger något fel.
