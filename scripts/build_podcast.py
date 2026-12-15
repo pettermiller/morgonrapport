@@ -15,6 +15,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from html import unescape
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -175,6 +176,27 @@ def build_feed(site_url, episodes):
 """
 
 
+def write_texts(site, episodes, fresh):
+    """Sparar rapporttexterna på gh-pages så att nästa morgonrapport kan se vad som redan
+    sagts: rapporter/ÅÅÅÅ-MM-DD.md per avsnitt och senaste.md med den senaste."""
+    tdir = site / "rapporter"
+    tdir.mkdir(exist_ok=True)
+    for f in tdir.glob("*.md"):
+        if f.stem not in episodes:
+            f.unlink()
+    for d, ep in episodes.items():
+        f = tdir / f"{d}.md"
+        if d in fresh:
+            f.write_text(fresh[d], encoding="utf-8")
+        elif not f.exists():  # äldre avsnitt: återskapa texten ur flödets html
+            paras = re.findall(r"<p>(.*?)</p>", ep.get("html", ""), flags=re.S)
+            f.write_text("\n\n".join(unescape(p) for p in paras) + "\n", encoding="utf-8")
+    if episodes:
+        latest = max(episodes)
+        text = (tdir / f"{latest}.md").read_text(encoding="utf-8")
+        (site / "senaste.md").write_text(f"<!-- Morgonrapport {latest} -->\n{text}", encoding="utf-8")
+
+
 def main():
     inbox, site = Path(sys.argv[1]), Path(sys.argv[2])
     site_url = os.environ["SITE_URL"].rstrip("/")
@@ -227,6 +249,8 @@ def main():
         if f.exists():
             f.unlink()
         log(f"Rensade bort {d}")
+
+    write_texts(site, episodes, {d.isoformat(): raw for d, raw, _ in todo})
 
     db_path.write_text(json.dumps(list(episodes.values()), ensure_ascii=False, indent=1))
     (site / "feed.xml").write_text(build_feed(site_url, episodes.values()), encoding="utf-8")
