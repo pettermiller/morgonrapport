@@ -1,6 +1,6 @@
-Senaste körning: 2026-12-19T05:48:54Z (success)
-Commit: d58963411a307655df5639d6989d0990991351e5
+Senaste körning: 2026-12-20T05:48:45Z (success)
+Commit: d5c6ea03d98587c462dbcbfb17786bfe04329439
 
-2026-12-19: 18 stycken, 2823 tecken
-2026-12-19: klart, 1213 kB, ca 3 min
-Flödet har 6 avsnitt: https://pettermiller.github.io/morgonrapport/feed.xml
+2026-12-20: 19 stycken, 2289 tecken
+2026-12-20: klart, 999 kB, ca 2 min
+Flödet har 7 avsnitt: https://pettermiller.github.io/morgonrapport/feed.xml
