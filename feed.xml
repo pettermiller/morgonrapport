@@ -10,7 +10,17 @@
     <itunes:category text="News"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>Yes</itunes:block>
-    <lastBuildDate>Sun, 20 Dec 2026 05:49:24 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 05:48:25 +0000</lastBuildDate>
+    <item>
+      <title>Morgonrapport måndag 21 december</title>
+      <description>God morgon Petter, här är morgonrapporten för måndagen den 21 december. Den blir väldigt kort i dag. Mina nyhetskällor gick dåligt att nå i morse, och de sökresultat jag fick fram var antingen från förra veckan eller gick inte att datera säkert. Hellre en kort rapport än att jag läser upp gamla nyheter eller sådant jag inte har kunnat kontrollera. Lokalt Jag har inte hittat några bekräftade nya ny</description>
+      <content:encoded><![CDATA[<p>God morgon Petter, här är morgonrapporten för måndagen den 21 december.</p><p>Den blir väldigt kort i dag. Mina nyhetskällor gick dåligt att nå i morse, och de sökresultat jag fick fram var antingen från förra veckan eller gick inte att datera säkert. Hellre en kort rapport än att jag läser upp gamla nyheter eller sådant jag inte har kunnat kontrollera.</p><p>Lokalt</p><p>Jag har inte hittat några bekräftade nya nyheter från Färjestaden, Öland eller Kalmar sedan gårdagens rapport.</p><p>Sverige</p><p>Inget nytt som jag har kunnat bekräfta sedan i går. Ekots och DN:s sidor gick inte att läsa i morse, så kolla gärna Ekot vid frukosten.</p><p>Världen</p><p>Samma sak här. Det jag hittade från Reuters var från mitten av förra veckan och har redan passerat, så jag hoppar över det.</p><p>Nätverk och säkerhet</p><p>Jag har inte sett några nya aktivt utnyttjade sårbarheter hos Fortinet eller Cisco sedan gårdagens rapport. Inför julledigheten gäller samma råd som tidigare: se till att VPN på Cisco ASA och FTD är uppgraderat, och kontrollera FortiWeb och FortiManager efter okända administratörskonton, även på patchade enheter. Det är ofta under helgerna som angripare slår till.</p><p>Tech i övrigt</p><p>Inget nytt av större vikt som jag har kunnat bekräfta.</p><p>Det var allt för i dag. Jag hoppas på ett fylligare nyhetsflöde i morgon. Ha en bra måndag!</p>]]></content:encoded>
+      <enclosure url="https://pettermiller.github.io/morgonrapport/episodes/2026-12-21-0850ec0b.mp3" length="596880" type="audio/mpeg"/>
+      <guid isPermaLink="false">morgonrapport-2026-12-21-0850ec0b</guid>
+      <pubDate>Mon, 21 Dec 2026 05:45:00 +0000</pubDate>
+      <itunes:duration>1:39</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Morgonrapport söndag 20 december</title>
       <description>God morgon Petter, här är morgonrapporten för söndagen den 20 december. Det blir en kort rapport i dag. Det är fjärde advent och helg, och nyhetsflödet har varit tunt sedan i går. Jag tar hellre med lite än upprepar det du redan hört. Lokalt Jag har inte hittat några nya nyheter av större vikt från Färjestaden, Öland eller Kalmar sedan gårdagens rapport. Sverige Enligt TV4 har tre elbolag fällts i</description>
