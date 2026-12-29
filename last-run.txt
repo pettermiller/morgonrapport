@@ -1,7 +1,7 @@
-Senaste körning: 2026-12-28T05:50:52Z (success)
-Commit: 7a8e53f34677da064d4642420a964a976c8dde44
+Senaste körning: 2026-12-29T05:50:25Z (success)
+Commit: f98f7fcae115752c0c93b4670fbbca21107e4041
 
-2026-12-28: 31 stycken, 7644 tecken
-2026-12-28: klart, 3352 kB, ca 9 min
-Rensade bort 2026-12-20
+2026-12-29: 31 stycken, 8470 tecken
+2026-12-29: klart, 3645 kB, ca 10 min
+Rensade bort 2026-12-21
 Flödet har 8 avsnitt: https://pettermiller.github.io/morgonrapport/feed.xml
